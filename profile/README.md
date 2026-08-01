@@ -4,7 +4,7 @@ Aici sunt scraperele pentru proiectul peviitor.ro
 Managed by @lavilapustea24
 
 
-##Componentele unui repo de tip scraper:
+## Componentele unui repo de tip scraper:
 * in root avem:
     - fisierele pentru proiectele OpenSource: README.md, LICENSE, CODE_OF_CONDUCT.md, CONTRIBUTING.md,  SECURITY.md
     - versionare: CHANGELOG.md
