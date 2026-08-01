@@ -2,3 +2,38 @@
 Aici sunt scraperele pentru proiectul peviitor.ro
 
 Managed by @lavilapustea24
+
+
+##Componentele unui repo de tip scraper:
+* in root avem:
+    - fisierele pentru proiectele OpenSource: README.md, LICENSE, CODE_OF_CONDUCT.md, CONTRIBUTING.md,  SECURITY.md
+    - versionare: CHANGELOG.md
+
+* folderul scraper:
+    - aici este codul care face scraping si duce locurile de munca in peviitor.ro prin api
+
+* folderul tests:
+    - aici sunt testele automate care verifica scraperul si consistenta repo-ului
+ 
+* folderul docs:
+    - scraperul are o interfata Web; aici gasim partea de HTML care prezinta scraperul prin GitHUB Pages
+    - aici gasim joburile in format MD in fisierul jobs.md
+    - aici gasim Rezultatele testelor automate in folderul test-results/
+* folderul ai:
+    - aici gasim prompturile care creaza/mentine/verifica scraperul
+    - prompturile se pot rula in opencode sau claude code sau antigravity sau orice alt agentic AI tool
+      
+ * GitHUB Actions:
+     - aici sunt workflow-urile care fac sa functioneze scraperul zilnic
+     - Oportunitati SI Cariere (job-seeker-ro-spider.yml) este scraperul
+     - Automation Tests (automation-testing.yml) este workflow-ul pentru teste automate dar si cel care se asigura ca in company exista compania
+     - Deep Validate Jobs (job-deep-validate.yml) este workflowul care valideaza si textul din "job description page" pentru a determina daca job-ul este expirat
+     - Template Sync Check (automation-template-sync-check.yml) este workflowul care verifica daca a aparut o noua versiune fata de template-ul din care a fost creat acest scraper
+     - Recovery from DISASTER (job-recovery-from-disaster.yml) reface datele despre companie in company core in caz ca s-a pierdut compania din SOLR
+     - pages-build-deployment - responsabil cu creare si deploy in GitHUB Pages din folderul docs
+
+  * sectiunea About a repo-ului contine:
+      - descrierea proiectului
+      - link spre pagina de prezentare a scraperului
+      - cele doua topicuri: job-seeker-ro-spider; peviitor-ro
+      
