@@ -3,8 +3,12 @@ Aici sunt scraperele pentru proiectul peviitor.ro
 
 Managed by @lavilapustea24
 
+##
 
-## Componentele unui repo de tip scraper:
+## Componentele unui repo de tip scraper
+Un repo de tip scraper este un proiect care contine mai multe sectiuni: parte de cod, parte de testare, parte de automatizare, parte de prezentare / documentare.
+
+Proiectul este structurat astfel:
 * in root avem:
     - fisierele pentru proiectele OpenSource: README.md, LICENSE, CODE_OF_CONDUCT.md, CONTRIBUTING.md,  SECURITY.md
     - versionare: CHANGELOG.md
