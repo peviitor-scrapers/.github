@@ -8,11 +8,11 @@ Totul e legat intr-un singur flux, pe pagina de evidenta: https://peviitor-scrap
 (cod si date: https://github.com/peviitor-scrapers/peviitor-evidenta ; tutorial: https://github.com/peviitor-scrapers/peviitor-evidenta/blob/main/TUTORIAL.md)
 
 1. **Alegi** o firma: pagina -> Konig -> "de scrapat" -> bifezi "doar libere".
-2. **Rezervi** firma: butonul "Rezerva" adauga o linie in `config/alocari.csv` (`cif,responsabil,status,data,nota`). Rezervarea tine 14 zile; daca pana atunci nu apare repo-ul, firma redevine libera.
+2. **Rezervi** firma: butonul "Rezerva" deschide un formular completat cu CIF-ul; apesi "Submit new issue" si un Action adauga rezervarea in `config/alocari.csv` (numele tau vine din contul de GitHub; doar membrii organizatiei). Rezervarea tine 14 zile; daca pana atunci nu apare repo-ul, firma redevine libera.
 3. **Construiesti** scraperul din template-ul Brewtality-3-16 (https://github.com/peviitor-scrapers/Brewtality-3-16) cu `node setup.js` sau `python setup.py`, intr-un repo nou in aceasta organizatie. `id` din `company.json` trebuie sa fie CIF-ul rezervat: asa leaga pagina repo-ul de firma si marcheaza rezervarea "in_lucru".
 4. **Publici**: workflow-ul repo-ului ruleaza zilnic si duce joburile in Solr; CI-ul trebuie sa fie verde.
 5. **Validezi**: scraperul apare in pagina la "Top utilizatori" -> "Scrapere". Validat = firma activa in Solr, joburi in Solr, cel putin 90% din joburi respecta standardul, CI verde, scor >= 80.
-6. **Predai** sau intretii: schimbi `responsabil` in acelasi rand din `alocari.csv`, sau pui `predat` daca renunti.
+6. **Predai** sau intretii: acelasi formular ("Preda / renunta" din pagina): predai firma altcuiva sau renunti la ea.
 
 Legatura dintre toate este CIF-ul. Coloana "responsabil" din pagina arata cine se ocupa de fiecare scraper (implicit autorul principal al repo-ului; o rezervare activa il inlocuieste).
 Pagina mai arata pontajul voluntarilor (zilele cu commit-uri, nu orele lucrate).
