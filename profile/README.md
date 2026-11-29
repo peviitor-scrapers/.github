@@ -3,6 +3,13 @@ Aici sunt scraperele pentru proiectul peviitor.ro
 
 ##
 
+## Evidenta, clasament si pontaj
+Pagina cu evidenta firmelor (Konig si Solr), topul scraperelor validate si pontajul voluntarilor:
+https://peviitor-scrapers.github.io/peviitor-evidenta/ (cod si date: https://github.com/peviitor-scrapers/peviitor-evidenta)
+
+* **Cine se ocupa de un scraper**: coloana "responsabil" din pagina. Ca sa alocati un scraper nou, adaugati o linie in `config/alocari.csv` (butonul "Aloca un scraper" din pagina deschide fisierul).
+* **Scraper validat** = firma activa in Solr, joburi in Solr, calitate buna a joburilor, CI verde. Detalii in README-ul repo-ului peviitor-evidenta.
+
 ## Componentele unui repo de tip scraper
 Un repo de tip scraper este un proiect care contine mai multe sectiuni: parte de cod, parte de testare, parte de automatizare, parte de prezentare / documentare.
 
