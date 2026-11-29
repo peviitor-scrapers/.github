@@ -3,13 +3,19 @@ Aici sunt scraperele pentru proiectul peviitor.ro
 
 ##
 
-## Evidenta, clasament si pontaj
-Pagina cu evidenta firmelor (Konig si Solr), topul scraperelor validate si pontajul voluntarilor:
-https://peviitor-scrapers.github.io/peviitor-evidenta/ (cod si date: https://github.com/peviitor-scrapers/peviitor-evidenta)
+## Cum lucram: de la firma la scraper validat
+Totul e legat intr-un singur flux, pe pagina de evidenta: https://peviitor-scrapers.github.io/peviitor-evidenta/
+(cod si date: https://github.com/peviitor-scrapers/peviitor-evidenta ; tutorial: https://github.com/peviitor-scrapers/peviitor-evidenta/blob/main/TUTORIAL.md)
 
-* **Cine se ocupa de un scraper**: coloana "responsabil" din pagina. Ca sa rezervati o firma, apasati "Rezerva" in tabelul "De scrapat" (sau adaugati o linie `cif,responsabil,status,data,nota` in `config/alocari.csv`). Rezervarea tine 14 zile; daca pana atunci nu apare repo-ul, firma redevine libera, iar filtrul "doar libere" o arata din nou. Daca exista deja repo, firma apare "in_lucru". Predare: schimbati responsabilul in acelasi rand.
-  Tutorial de folosire: https://github.com/peviitor-scrapers/peviitor-evidenta/blob/main/TUTORIAL.md
-* **Scraper validat** = firma activa in Solr, joburi in Solr, calitate buna a joburilor, CI verde. Detalii in README-ul repo-ului peviitor-evidenta.
+1. **Alegi** o firma: pagina -> Konig -> "de scrapat" -> bifezi "doar libere".
+2. **Rezervi** firma: butonul "Rezerva" adauga o linie in `config/alocari.csv` (`cif,responsabil,status,data,nota`). Rezervarea tine 14 zile; daca pana atunci nu apare repo-ul, firma redevine libera.
+3. **Construiesti** scraperul din template-ul Brewtality-3-16 (https://github.com/peviitor-scrapers/Brewtality-3-16) cu `node setup.js` sau `python setup.py`, intr-un repo nou in aceasta organizatie. `id` din `company.json` trebuie sa fie CIF-ul rezervat: asa leaga pagina repo-ul de firma si marcheaza rezervarea "in_lucru".
+4. **Publici**: workflow-ul repo-ului ruleaza zilnic si duce joburile in Solr; CI-ul trebuie sa fie verde.
+5. **Validezi**: scraperul apare in pagina la "Top utilizatori" -> "Scrapere". Validat = firma activa in Solr, joburi in Solr, cel putin 90% din joburi respecta standardul, CI verde, scor >= 80.
+6. **Predai** sau intretii: schimbi `responsabil` in acelasi rand din `alocari.csv`, sau pui `predat` daca renunti.
+
+Legatura dintre toate este CIF-ul. Coloana "responsabil" din pagina arata cine se ocupa de fiecare scraper (implicit autorul principal al repo-ului; o rezervare activa il inlocuieste).
+Pagina mai arata pontajul voluntarilor (zilele cu commit-uri, nu orele lucrate).
 
 ## Componentele unui repo de tip scraper
 Un repo de tip scraper este un proiect care contine mai multe sectiuni: parte de cod, parte de testare, parte de automatizare, parte de prezentare / documentare.
