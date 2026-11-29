@@ -8,6 +8,7 @@ Pagina cu evidenta firmelor (Konig si Solr), topul scraperelor validate si ponta
 https://peviitor-scrapers.github.io/peviitor-evidenta/ (cod si date: https://github.com/peviitor-scrapers/peviitor-evidenta)
 
 * **Cine se ocupa de un scraper**: coloana "responsabil" din pagina. Ca sa rezervati o firma, apasati "Rezerva" in tabelul "De scrapat" (sau adaugati o linie `cif,responsabil,status,data,nota` in `config/alocari.csv`). Rezervarea tine 14 zile; daca pana atunci nu apare repo-ul, firma redevine libera, iar filtrul "doar libere" o arata din nou. Daca exista deja repo, firma apare "in_lucru". Predare: schimbati responsabilul in acelasi rand.
+  Tutorial de folosire: https://github.com/peviitor-scrapers/peviitor-evidenta/blob/main/TUTORIAL.md
 * **Scraper validat** = firma activa in Solr, joburi in Solr, calitate buna a joburilor, CI verde. Detalii in README-ul repo-ului peviitor-evidenta.
 
 ## Componentele unui repo de tip scraper
